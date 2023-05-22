@@ -1,0 +1,1 @@
+This is the wiki of the agent-based model on innovation diffusion blablabla
