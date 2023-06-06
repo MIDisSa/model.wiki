@@ -6,6 +6,7 @@ A slider is set up for the user to specify the number of neighborhoods they want
 
 ![grafik](https://github.com/ABM-Tanzania/ABM-Tanzania/assets/34133192/6789b62c-0f6c-4878-811c-d6179424aff3)
 
+## Create Neighborhoods
 The `grow-neighborhods` function is executed after growing the villages and before linking the agents. It splits the list of all village ids into `nr_of_neighborhoods` many sublists. All patches within one sublist get assigned the same `neighborhood_id`.
 
 ```netlogo
@@ -81,6 +82,40 @@ to add_farmer_to_village [vill_id this_chief]
 end
 ```
 
-not yet implemented: make it more likely to have a link to an agent with same neighborhood id
+## More Friends from same Neighborhood
+Farmers communicate mostly with other farmers who are close to them. To map this reality in the model, we decided to create more links between agents within the neighborhood than outside of it. This mimics, farmers having more friends within their own neighborhood. Another possibility would have been to set links between farmers randomly and when choosing the communication partner at runtime, make it more likely to choose one from the same neighborhood.
+The chosen implementation is easier and also mimics friendships more realistically.
+
+The links between agents are created in the function `link_farmers_inter_village`. It iterates over all agents who are not researchers and for each agent sets an agentset of friends, with which then links are created. This `friends` agentset is created using the function `at-most-n-of-more-from-same-neighborhood` taking the number of links the agent shall have at most, an agentset of agents who are not researchers, not from the same village, and have capacity for at least one more link, as well as the `neighborhood_id` of that agent as parameters.
+
+In `at-most-n-of-more-from-same-neighborhood` the input agentset is split into two: one agentset with all agents from the same neighborhood and one agentset with all agents from a different neighborhood. From each agentset a number of agents is chosen and combined in another agentset which is then returned. This number is set so that around 80% of the returned agentset is comprised of agents from the same neighborhood and the rest is from different neighborhoods. This number can be easily modified. Another option would be to introduce another slider to set this number.
+
+```netlogo
+;; returns agentset containing n agents of given agentset
+;; returned agentset contains more agents from given neighborhood_id than not
+to-report at-most-n-of-more-from-same-neighborhood [ n agentset id ]
+  
+  ;; create two agentsets from input agentset: one containing all agents from same neighborhood and one with all other agents
+  let same_neighborhood_friends agentset with [ ref_neighborhood_id = [ref_neighborhood_id] of myself ]
+  let different_neighborhood_friends agentset with [ ref_neighborhood_id != [ref_neighborhood_id] of myself ]
+
+  ;; 80% of friends are from same neighborhood
+  let num_friends_same_neighborhood ceiling n * 0.8
+  let num_friends_different_neighborhood n - num_friends_same_neighborhood
+  
+  ;; take number of friends from corresponding agentsets ;; if agentset is smaller than n, take whole agentset
+  if count same_neighborhood_friends > num_friends_same_neighborhood [
+    set same_neighborhood_friends n-of num_friends_same_neighborhood same_neighborhood_friends
+  ]
+  
+  if count different_neighborhood_friends > num_friends_different_neighborhood [
+    set different_neighborhood_friends n-of num_friends_different_neighborhood different_neighborhood_friends
+  ]
+  
+  ;; return combined agentset of friends
+  let combined_friends (turtle-set same_neighborhood_friends different_neighborhood_friends)
+  report combined_friends
+end
+```
 
 # Average Region
