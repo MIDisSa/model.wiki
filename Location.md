@@ -14,24 +14,28 @@ to grow-neighborhoods
    ask patches [
     set neighborhood_id -1 ;; set all neighborhood ids to -1 to keep track of mistakes
   ]
-
-  set villages_per_neighborhood (nr_of_villages / nr_of_neighborhoods)
-  set start_counter 0
-  set end_counter (ceiling villages_per_neighborhood)
-  set counter 0
-
-  loop [ ;; loop for every neighborhood
-    if counter = nr_of_neighborhoods [ stop ]
-    set counter (counter + 1)
-    if end_counter >= (length all_village_ids) [ set end_counter (length all_village_ids) ] ;; reset end counter if it is larger than length of list
-    set neighborhood_list sublist all_village_ids start_counter end_counter ;; define sublist of villages belonging to new neighborhood ;; end counter is not included
-    ask patches with [ member? village_id neighborhood_list ] [ ;; all patches of villages which are in the sublist
-      set neighborhood_id counter + 1 ;; set neighborhood id
+  
+  if nr_of_neighborhoods != 0 [ ;; only do this if there are more than 0 neighborhoods
+    
+    set villages_per_neighborhood (nr_of_villages / nr_of_neighborhoods)
+    set start_counter 0
+    set end_counter (round villages_per_neighborhood)
+    set counter 0
+    
+    loop [ ;; loop for every neighborhood
+      if counter = nr_of_neighborhoods [ stop ] ;; stop if we have set number of neighborhoods
+      if start_counter > nr_of_villages [ stop ] ;; stop if we reach end of list
+      set counter (counter + 1)
+      if end_counter >= (length all_village_ids) [ set end_counter (length all_village_ids) ] ;; reset end counter if it is larger than length of list
+      set neighborhood_list sublist all_village_ids start_counter end_counter ;; define sublist of villages belonging to new neighborhood ;; end counter is not included
+      ask patches with [ member? village_id neighborhood_list ] [ ;; all patches of villages which are in the sublist
+        set neighborhood_id counter + 1 ;; set neighborhood id
+      ]
+      
+      ;; update start and end counter
+      set start_counter (start_counter + round villages_per_neighborhood)
+      set end_counter (end_counter + round villages_per_neighborhood)
     ]
-
-    ;; update start and end counter
-    set start_counter (start_counter + ceiling villages_per_neighborhood)
-    set end_counter (end_counter + ceiling villages_per_neighborhood)
   ]
 end
 ```
