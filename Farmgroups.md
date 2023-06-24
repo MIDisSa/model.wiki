@@ -1,7 +1,6 @@
-## Farmgroups
 In the model, farmgroups are mapped using the link `members`. It links each chief to all farmers in their respective village. Farmgroup meetings are then interactions using those links.
 
-### Independent Farmers
+## Independent Farmers
 We want to add the possibility to have farmers who are not part of a farmgroup. They are still connected to all other farmers in their village but they won't ever take part in farmgroup meetings.
 
 To play around with this variable we added a slider where the percentage of farmers who are part of a farmgroup can be set. The default is 85%. Setting the slider to 100% will put all farmers in farmgroups. Setting the slider to 0% will create farmgroups where only the chiefs are members, making the farmgroup meetings factually useless. \
