@@ -15,4 +15,6 @@ The distribution of risk aversion among farmers is still based on Roger's probab
 
 This distribution should be adapted as soon as the data is available, as the current distribution is based on nothing.
 
+The values used to calculate the influence of risk aversion on attitude and adaption in the functions `calc_risk_aversion_influence_on_attitude` and `calc_risk_aversion_influence_on_decision` were not changed. They are still arbitrary values based on the adopter type curve. It might be worthwhile to discuss whether they are still meaningful.
+
 Except for variable and function naming there was nothing changed in the logic.
