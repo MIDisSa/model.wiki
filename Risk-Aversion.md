@@ -1,4 +1,4 @@
-In agreement with Matthias we decided to remove the *adopter type* from the model and replace it, where reasonable, with a new *risk aversion* parameter. There is no data right now to base the *risk aversion* on but a corresponding study is in the planning. Before the data is available to us, we will add a placeholder to the model.\
+In agreement with Matthias we decided to remove the *adopter type* from the model and replace it, where reasonable, with a new *risk aversion* parameter. There is no data right now to base the *risk aversion* on but a corresponding study is in the planning. Until the data is available to us, we will add a placeholder to the model.\
 TODO: add some reasons why we dont like the adopter type\
 According to Matthias, the data will either be a risk aversion coefficient (i.e. a float between 0 and 50) or a ordinally scaled value (i.e. integer between 0 and 5). We decided to add a placeholder for an ordinal value. The data can then later be transformed to fit.
 
