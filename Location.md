@@ -123,3 +123,4 @@ end
 ```
 
 # Average Region
+We had the idea to define the current model as "average region" and to add a parameter `Verkehrswiderstand` where users could make communication between agents harder or easier depending on the geography/other factors in comparison to the "average region". As we already have parameters to set the inter and intra village communciation frequency as well as the inter and intra village mention percentage, we decided that an additional `Vekerhswiderstand` parameter would not add any value to the model. Therefore we decided against implementing an "average region"
