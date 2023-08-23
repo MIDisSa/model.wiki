@@ -5,7 +5,7 @@
 
 Currently there exist 5 different types of interventions: Direct Ad, Direct Ad + Discount, Direct Ad + Delayed Payment, Direct Ad + Delayed P. + Discount and Train Chiefs.
 
-All those interventions can be manually executed but there's a mechanism in place which allows for automated intervention plans throughout a longer period of time. It's possible to select one type of Direct Ad and configure separate intervals for the execution of the Direct Ad and the Training of Chiefs.
+All those interventions can still be manually executed but we put a mechanism in place which allows for automated intervention plans throughout a longer period of time. It's possible to select one type of Direct Ad and configure separate intervals for the execution of the Direct Ad and the Training of Chiefs.
 For example: direct_ad_frequency = 180 --> One intervention at day 1 and another at day 181. (Note: If a frequency is set to 0 no intervention or training will occur.)
 
 
