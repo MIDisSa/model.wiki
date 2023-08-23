@@ -39,7 +39,12 @@ This intervention was newly added by us. It simulates the situation where farmer
 ## Direct Ad + Delayed Payment
 This intervention was also added by us. In this intervention, farmers receive training and are offered the possibility to purchase the Hermetic Bags with a delayed payment (usually after harvest). It works just like the direct ad and uses the above shown function `contact_farmers` with a different influence value.
 
+## Direct Ad + Delayed P. + Discount
+Added by us. Serves as a combination of the two perviously mentioned direct interventions. Farmers receive training, the opportunity to buy Hermetic Bags with a discount and the possibility of a deferred payment which allows them to pay after the harvest. The intervention works the same way as described before but with another different influence value.
+
 ## Chief Training
 This intervention was developed by Marc Zwimpfer. It randomly selects a number of chiefs and lets the researchers interact with them. Again, the mention of the topic of Hermetic Bags is forced and negative word of mouth is disabled in the interaction.
 
-# Increased Mention Percentage and Likelihood of Adaption Depending on Intervention
+# Likelihood of Adaption Depending on Intervention
+![image](https://github.com/ABM-Tanzania/ABM-Tanzania/assets/91471725/43ea4c88-aa3c-4fbe-b5df-908182edf4f2)
+The process of deciding for or against an adoption of Hermetic Bags was designed by Marc Zwimpfer. We expanded it by adding the influence of the 'intervention state' which takes a value from 0-5 and signals which intervention an agent was part of, if any. The impact on the final probability varies depending on the intervention state. Also, this effect only lasts for one adoption decision. If an agent was part of an intervention and still decides against the adoption of Hermetic Bags the effect wears off.
