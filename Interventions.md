@@ -1,6 +1,13 @@
 # Types of Interventions
 
-![grafik](https://github.com/ABM-Tanzania/ABM-Tanzania/assets/34133192/de9798e5-2ee1-402c-85cd-8b79ac87ce4d)
+![image](https://github.com/ABM-Tanzania/ABM-Tanzania/assets/91471725/c00f663e-df86-48af-8ac5-44973382745b)
+![image](https://github.com/ABM-Tanzania/ABM-Tanzania/assets/91471725/b177207a-b71a-454d-9f66-7b60323f2525)
+
+Currently there exist 5 different types of interventions: Direct Ad, Direct Ad + Discount, Direct Ad + Delayed Payment, Direct Ad + Delayed P. + Discount and Train Chiefs.
+
+All those interventions can be manually executed but there's a mechanism in place which allows for automated intervention plans throughout a longer period of time. It's possible to select one type of Direct Ad and configure separate intervals for the execution of the Direct Ad and the Training of Chiefs.
+For example: direct_ad_frequency = 180 --> One intervention at day 1 and another at day 181. (Note: If a frequency is set to 0 no intervention or training will occur.)
+
 
 ## Direct Ad
 This intervention was developed by Marc Zwimpfer in the original Netlogo model. It randomly selects a number of villages and a set amount of farmers from that village and lets the researchers interact with those farmers. In this interaction the mention of the topic of Hermetic Bags is forced and negative word of mouth is disabled. The influence of this interaction on the farmer is a fixed parameter in the model.
