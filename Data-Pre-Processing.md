@@ -1,5 +1,5 @@
 # Train-chief-influence
-The variable itself is still 200 as it defines the influence of a ToT intervention on a schief’s attitude.
+The variable defines the influence of a ToT intervention on a schief’s attitude. Using the computation stated below, we changed the value of the parameter to 189 bzw. 1.89.
 Nevertheless, we changed the adoption rate of the chiefs after they got trained. For this we used a logistic regression with the dependent variable 'PART 2: STORAGE AND POST-HARVEST/What kind of storage methods do you use?/Hermetic bag'. 
 Treatment of NaN Values: 
 * NaN in "Have you received training on hermetic bag?" --> everyone who typed in this, also did not provid answer "who did the training? --> imputed with "No"
