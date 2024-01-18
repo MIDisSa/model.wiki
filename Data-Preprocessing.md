@@ -11,18 +11,17 @@ Treatment of NaN Values:
 
 
 # Percentage-negative-WoM
-After feedback from Matthias we decided to NOT differentiate the answeres given to this question: PART 2: STORAGE AND POST-HARVEST/Why you do not plan to purchase hermetic bag?
-We identify all reasonable answers to this questions as valid negatve WoM and used the given percentage over all respondents
+After feedback from our supervisor we decided to NOT differentiate the answeres given to this question: PART 2: STORAGE AND POST-HARVEST/Why you do not plan to purchase hermetic bag?
+We identify all reasonable answers to this questions as valid negative WoM and used the given percentage over all respondents
 
 # AVG-mention-percentage
-Calculated for inter and intra mention percentages, we define the distribution as a poisson distribution. In this case, the skewness is calculated by 1/√λ, where λ is the parameter of the distribution (the mean and variance). Therefore, we will report only one parameter here.
-
+Calculated for inter and intra mention percentages, we reported only the mean. 
 
 # Avg_village_interaction_frequency
 Also calculated for inter and intra frequencies, but this time defined as skewed gaussian distributions. 
 
 # Base-adoption
-Set to 5% regarding Matthias
+Set to 5%.
 
 # Avg-nr-inter-village-friends
-Defined as skewed gaussian distribution. Therefore we report the mean and a skewness coefficient. 
+Defined as random poisson distribution in NetLogo, therefore we report only the mean. 
